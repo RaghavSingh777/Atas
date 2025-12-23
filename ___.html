@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Mitasha! </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6b8b;
+            --secondary: #6a11cb;
+            --accent: #ffcc00;
+            --light: #fff9f9;
+            --dark: #333;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --sea-green: #20B2AA;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-content p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .birthday-date {
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin-top: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .floating-balloons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            bottom: -100px;
+            animation: floatUp 20s linear infinite;
+        }
+        
+        .balloon:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .balloon:nth-child(1) {
+            background: #ff6b8b;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: #6a11cb;
+            left: 30%;
+            animation-delay: 4s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: #ffcc00;
+            left: 50%;
+            animation-delay: 8s;
+        }
+        
+        .balloon:nth-child(4) {
+            background: #00cec9;
+            left: 70%;
+            animation-delay: 12s;
+        }
+        
+        .balloon:nth-child(5) {
+            background: #fd79a8;
+            left: 90%;
+            animation-delay: 16s;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                bottom: -100px;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(20deg);
+                bottom: 100vh;
+            }
+        }
+        
+        /* Countdown Timer */
+        .countdown-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: white;
+            margin: 30px auto;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+        }
+        
+        .countdown-section h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: linear-gradient(to bottom right, var(--secondary), var(--primary));
+            color: white;
+            padding: 25px 15px;
+            border-radius: 10px;
+            min-width: 120px;
+            box-shadow: var(--shadow);
+        }
+        
+        .countdown-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Message Section */
+        .message-section {
+            padding: 80px 20px;
+            background: linear-gradient(to right, #ffefba, #ffffff);
+        }
+        
+        .message-container {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .message-container:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 10px;
+        }
+        
+        .message-container h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .message-content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .message-content p {
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            text-align: right;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-top: 30px;
+        }
+        
+        /* Gallery - Updated with your 3 specific memories */
+        .gallery-section {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 300px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+        
+        /* Special styling for each memory item */
+        #carnival {
+            border: 3px solid var(--primary);
+        }
+        
+        #lowkey {
+            border: 3px solid var(--secondary);
+        }
+        
+        #knife {
+            border: 3px solid #ff3333;
+        }
+        
+        /* Special Memories - Updated to light sea green */
+        .memories-section {
+            padding: 80px 20px;
+            background: linear-gradient(to right, #E0FFFF, #AFEEEE);
+        }
+        
+        .memories-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .memory-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: transform 0.3s ease;
+        }
+        
+        .memory-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .memory-icon {
+            background: linear-gradient(to right, var(--sea-green), #2E8B57);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .memory-text h3 {
+            color: var(--sea-green);
+            margin-bottom: 10px;
+        }
+        
+        /* Footer - Updated to light sea green */
+        footer {
+            background: linear-gradient(to right, var(--sea-green), #2E8B57);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .wish-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .wish-button:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Intro Page Styles */
+        .intro-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 9998;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .intro-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 60px;
+            line-height: 1.6;
+            max-width: 800px;
+            animation: fadeInUp 1.5s ease-out;
+            font-family: 'Georgia', serif;
+        }
+
+        .intro-text p {
+            margin-bottom: 30px;
+        }
+
+        .continue-btn {
+            background: linear-gradient(to right, #20B2AA, #2E8B57);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 2s ease-out;
+            animation-delay: 1s;
+            animation-fill-mode: both;
+            font-weight: bold;
+        }
+
+        .continue-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #2E8B57, #20B2AA);
+            letter-spacing: 1px;
+        }
+
+        .continue-btn i {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .continue-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Secret Page Styles - UPDATED FOR STABLE LIGHT LAVENDER */
+        .secret-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            overflow: auto;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            background: #E6E6FA; /* Light lavender background */
+        }
+        
+        .secret-page-content {
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .secret-message-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px;
+            border-radius: 20px;
+            max-width: 750px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            border: 4px solid #9370DB;
+            animation: messageBoxFadeIn 1s ease-out;
+        }
+        
+        @keyframes messageBoxFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        #closeSecret {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #9370DB;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        #closeSecret:hover {
+            background: #7B68EE;
+            transform: rotate(90deg);
+        }
+        
+        .secret-title {
+            color: #9370DB;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .secret-text-container {
+            background: linear-gradient(135deg, #F8F8FF, #F0F0FF);
+            padding: 50px;
+            border-radius: 15px;
+            border-left: 8px solid #9370DB;
+            margin-bottom: 40px;
+            text-align: left;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .secret-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #4B0082;
+            font-family: 'Georgia', serif;
+        }
+        
+        .secret-footer {
+            color: #9370DB;
+            font-style: italic;
+            margin-top: 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header-content p {
+                font-size: 1.2rem;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .message-container {
+                padding: 30px 20px;
+            }
+            
+            .message-content {
+                font-size: 1.1rem;
+            }
+            
+            .memory-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item {
+                height: 250px;
+            }
+            
+            .intro-text {
+                font-size: 1.6rem;
+                margin-bottom: 40px;
+            }
+            
+            .continue-btn {
+                padding: 18px 40px;
+                font-size: 1.3rem;
+            }
+            
+            .secret-message-box {
+                padding: 30px 20px;
+            }
+            
+            .secret-text {
+                font-size: 1.2rem;
+            }
+            
+            .secret-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Birthday Message -->
+    <header>
+        <div class="floating-balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        
+        <div class="container header-content">
+            <h1>Happy Birthday Mitasha!</h1>
+            <p>Celebrating the amazing person you are</p>
+            <div class="birthday-date">
+                <i class="fas fa-birthday-cake"></i> 
+                December 25 ,2025
+                <i class="fas fa-birthday-cake"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Countdown Timer  -->
+    <section class="countdown-section">
+        <div class="container">
+            <h2>Counting Down to the Big Day!</h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+   
+    <section class="message-section">
+        <div class="container message-container">
+            <h2>A Special Message For You</h2>
+            <div class="message-content">
+                <p>Dear Mithu Don,</p>
+                <p>On this wonderful day, I want to remind you how incredibly special you are. You bring so much joy, laughter, and light into the lives of everyone around you.</p>
+                <p>Your kindness knows no bounds, your humor can brighten the darkest days, and your friendship is a treasure I'll always cherish. I'm so grateful for all the memories we've shared and look forward to creating many more.</p>
+                <p>May this birthday bring you as much happiness as you've given to others. May your year ahead be filled with exciting adventures, personal growth, and dreams come true.</p>
+                <p>Wishing you the most fantastic birthday ever!</p>
+            </div>
+            <div class="signature">With love, Your Friend</div>
+        </div>
+    </section>
+    
+    <!-- Photo Gallery -->
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Our Inside Jokes & Memories</h2>
+            
+            <div class="gallery-container">
+                <!-- Memory 1: The Carnival  -->
+                <div class="gallery-item" id="carnival">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="The Carnival Memory">
+                    <div class="gallery-caption">The Carnival</div>
+                </div>
+                
+                <!-- Memory 2: Lowkey (Dictionary Image) -->
+                <div class="gallery-item" id="lowkey">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Dictionary definition">
+                    <div class="gallery-caption">Lowkey</div>
+                </div>
+                
+                <!-- Memory 3: 🔪 (Knife Image ) -->
+                <div class="gallery-item" id="knife">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVOpGvcS_tJheH9iNwgYv1gfOR6EXDZPDTFg&s" alt="K">
+                    <div class="gallery-caption">🔪</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer with Final Wish -->
+    <footer>
+        <div class="container">
+            <h2>Once Again, Happy Birthday!</h2>
+            <p>Hope your day is as fantastic as you are. Cheers to another amazing year ahead!</p>
+            <a href="#" class="wish-button" id="wishButton">
+                <i class="fas fa-birthday-cake"></i> Send Birthday Wish
+            </a>
+            
+            <!-- Secret Button -->
+            <div style="margin-top: 40px; text-align: right;">
+                <button id="secretButton" style="
+                    background: transparent;
+                    border: 2px solid rgba(255,255,255,0.4);
+                    color: rgba(255,255,255,0.8);
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    backdrop-filter: blur(5px);
+                ">
+                    <i class="fas fa-key"></i> For Your Eyes Only
+                </button>
+            </div>
+            
+            <div class="footer-note">
+                <p>This website was created with love for your special day.</p>
+                <p>© 2025 Birthday Tribute | Made especially for Parrots</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ========== INTRO PAGE ========== -->
+    <div id="introPage" class="intro-page">
+        <div class="intro-content">
+            <div class="intro-text">
+                <p>"Some stories are meant to be whispered,</p>
+                <p>some memories are meant to be cherished,</p>
+                <p>and some messages are meant for only one person..."</p>
+                <p>Keep this between us.</p>
+            </div>
+            <button id="continueToSecret" class="continue-btn">
+                Continue to Secret Message 
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+    <!-- ========== END INTRO PAGE ========== -->
+    
+    <!-- ========== SECRET MESSAGE PAGE ========== -->
+    <div id="secretPage" class="secret-page">
+        <div class="secret-page-content">
+            <div class="secret-message-box">
+                <button id="closeSecret">&times;</button>
+                
+                <h2 class="secret-title">
+                    <i class="fas fa-lock"></i> Secret Message
+                </h2>
+                
+                <div class="secret-text-container">
+                    <div class="secret-text">
+                        <p>Dear Mitasha,</p><br>
+                        
+                        <p>Maybe this is silly...but I really wanted to say I like you.....you make school feel brighter.
+                            I don't expect anything in return I just wanted you to know that you are someone I admire a lot</p><br>
+                        
+                        <p>Forever and always,<br>
+                        Your Secret Admirer ❤️</p>
+                    </div>
+                </div>
+                
+                <div class="secret-footer">
+                    <i class="fas fa-heart"></i> This message will self-destruct in 10 seconds... just kidding!
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ========== END SECRET MESSAGE PAGE ========== -->
+    
+    <script>
+        // Countdown Timer - FIXED (stops at 00:00:00:00)
+        function updateCountdown() {
+            const birthday = new Date("December 25, 2025 00:00:00").getTime();
+            const now = new Date().getTime();
+            const timeLeft = birthday - now;
+            
+            if (timeLeft < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("days").textContent = "00";
+                document.getElementById("hours").textContent = "00";
+                document.getElementById("minutes").textContent = "00";
+                document.getElementById("seconds").textContent = "00";
+                return;
+            }
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById("days").textContent = days.toString().padStart(2, '0');
+            document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+        }
+
+        let countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Birthday Wish Button
+        document.getElementById("wishButton").addEventListener("click", function(e) {
+            e.preventDefault();
+            alert("🎂 Happy Birthday! 🎉\n\nMay all your wishes come true today and throughout the coming year!\n\nWith lots of love, Your Friend");
+            
+            // Confetti effect
+            createConfetti();
+        });
+        
+        // Simple confetti effect
+        function createConfetti() {
+            const colors = ['#ff6b8b', '#6a11cb', '#ffcc00', '#20B2AA', '#fd79a8'];
+            const confettiCount = 100;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                
+                document.body.appendChild(confetti);
+                
+                // Animation
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove confetti after animation
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+        
+        // ========== SECRET MESSAGE FUNCTIONALITY ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const secretButton = document.getElementById('secretButton');
+            const introPage = document.getElementById('introPage');
+            const continueBtn = document.getElementById('continueToSecret');
+            const secretPage = document.getElementById('secretPage');
+            const closeButton = document.getElementById('closeSecret');
+            
+            // Secret Button: Opens Intro Page
+            if (secretButton) {
+                secretButton.addEventListener('click', function() {
+                    introPage.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Smooth fade in
+                    setTimeout(() => {
+                        introPage.style.opacity = '1';
+                    }, 10);
+                });
+            }
+            
+            // Continue Button: Goes to Secret Page
+            if (continueBtn) {
+                continueBtn.addEventListener('click', function() {
+                    // Fade out intro page
+                    introPage.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        introPage.style.display = 'none';
+                        
+                        // Fade in secret page after intro disappears
+                        setTimeout(() => {
+                            secretPage.style.display = 'block';
+                            setTimeout(() => {
+                                secretPage.style.opacity = '1';
+                            }, 10);
+                        }, 400);
+                    }, 800);
+                });
+            }
+            
+            // Close Secret Page
+            if (closeButton) {
+                closeButton.addEventListener('click', function() {
+                    secretPage.style.opacity = '0';
+                    setTimeout(() => {
+                        secretPage.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }, 500);
+                });
+            }
+            
+            // Close if clicking outside the secret message box
+            if (secretPage) {
+                secretPage.addEventListener('click', function(e) {
+                    if (e.target.id === 'secretPage') {
+                        secretPage.style.opacity = '0';
+                        setTimeout(() => {
+                            secretPage.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                        }, 500);
+                    }
+                });
+            }
+            
+            // Close intro page if clicking outside (optional)
+            if (introPage) {
+                introPage.addEventListener('click', function(e) {
+                    if (e.target.id === 'introPage') {
+                        introPage.style.opacity = '0';
+                        setTimeout(() => {
+                            introPage.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                        }, 500);
+                    }
+                });
+            }
+            
+            // Add hover effect to secret button
+            const secretBtn = document.getElementById('secretButton');
+            if (secretBtn) {
+                secretBtn.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = 'rgba(255,255,255,0.1)';
+                    this.style.color = 'rgba(255,255,255,1)';
+                    this.style.borderColor = 'rgba(255,255,255,0.7)';
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                secretBtn.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = 'transparent';
+                    this.style.color = 'rgba(255,255,255,0.8)';
+                    this.style.borderColor = 'rgba(255,255,255,0.4)';
+                    this.style.transform = 'translateY(0)';
+                });
+            }
+        });
+        // ========== END SECRET MESSAGE FUNCTIONALITY ===========
+    </script>
+</body>
+</html>
